@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events and Students</title>
+</head>
+<body>
+
+<h2>Events</h2>
+<ul id="events"></ul>
+
+<h2>Students</h2>
+<ul id="students"></ul>
+
+<script>
+  // 1. Object arrays
+  const eventsArray = [
+    { name: "Event1", date: "2025-11-10", location: "Hall1" },
+    { name: "Event2", date: "2025-11-15", location: "Hall2" },
+    { name: "Event3", date: "2025-12-01", location: "Ground" }
+  ];
+
+  const studentsArray = [
+    { name: "Student1", age: 20, major: "CS" },
+    { name: "Student2", age: 21, major: "ME" },
+    { name: "Student3", age: 19, major: "Math" }
+  ];
+
+  // 2. Convert to JSON (simulate server data)
+  const eventsJSON = JSON.stringify(eventsArray);
+  const studentsJSON = JSON.stringify(studentsArray);
+
+  // 3. Parse JSON
+  const eventsData = JSON.parse(eventsJSON);
+  const studentsData = JSON.parse(studentsJSON);
+
+  // 4. Display events
+  const eventsList = document.getElementById("events");
+  eventsData.forEach(event => {
+    const li = document.createElement("li");
+    li.textContent = `Name: ${event.name}, Date: ${event.date}, Location: ${event.location}`;
+    eventsList.appendChild(li);
+  });
+
+  // 5. Display students
+  const studentsList = document.getElementById("students");
+  studentsData.forEach(student => {
+    const li = document.createElement("li");
+    li.textContent = `Name: ${student.name}, Age: ${student.age}, Major: ${student.major}`;
+    studentsList.appendChild(li);
+  });
+
+</script>
+
+</body>
+</html>
